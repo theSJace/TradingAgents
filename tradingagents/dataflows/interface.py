@@ -23,6 +23,10 @@ from .alpha_vantage import (
     get_global_news as get_alpha_vantage_global_news,
 )
 from .alpha_vantage_common import AlphaVantageRateLimitError
+from .marketstack import (
+    get_stock as get_marketstack_stock,
+    MarketstackRateLimitError,
+)
 
 # Configuration and routing logic
 from .config import get_config
@@ -63,6 +67,7 @@ TOOLS_CATEGORIES = {
 VENDOR_LIST = [
     "yfinance",
     "alpha_vantage",
+    "marketstack",
 ]
 
 # Mapping of methods to their vendor-specific implementations
@@ -71,6 +76,7 @@ VENDOR_METHODS = {
     "get_stock_data": {
         "alpha_vantage": get_alpha_vantage_stock,
         "yfinance": get_YFin_data_online,
+        "marketstack": get_marketstack_stock,
     },
     # technical_indicators
     "get_indicators": {
@@ -156,7 +162,7 @@ def route_to_vendor(method: str, *args, **kwargs):
 
         try:
             return impl_func(*args, **kwargs)
-        except AlphaVantageRateLimitError:
+        except (AlphaVantageRateLimitError, MarketstackRateLimitError):
             continue  # Only rate limits trigger fallback
 
     raise RuntimeError(f"No available vendor for '{method}'")

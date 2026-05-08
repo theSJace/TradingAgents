@@ -99,6 +99,19 @@ MODEL_OPTIONS: ProviderModeOptions = {
             ("Custom model ID", "custom"),
         ],
     },
+    "zai": {
+        "quick": [
+            ("GLM-4.5-air - Fast, lightweight", "glm-4.5-air"),
+            ("GLM-4.7 - Capable general-purpose", "glm-4.7"),
+            ("Custom model ID", "custom"),
+        ],
+        "deep": [
+            ("GLM-5.1 - Most capable reasoning model", "glm-5.1"),
+            ("GLM-5 - Strong reasoning", "glm-5"),
+            ("GLM-5-Turbo - Fast reasoning", "glm-5-turbo"),
+            ("Custom model ID", "custom"),
+        ],
+    },
     # OpenRouter: fetched dynamically. Azure: any deployed model name.
     "ollama": {
         "quick": [

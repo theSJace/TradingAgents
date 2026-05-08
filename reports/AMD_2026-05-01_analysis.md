@@ -1,0 +1,17 @@
+**Rating**: Underweight
+
+**Executive Summary**: Trim existing AMD position by one-third to one-half immediately, locking in gains from the 69% parabolic surge ahead of the May 8 earnings binary event. Set a hard stop-loss at $310–$315 on the remaining position; if triggered, reduce to a minimal 2% portfolio weight. Plan to rebuild exposure on a pullback to the $280–$290 zone (prior breakout and horizontal support), but do not chase any post-earnings gap higher. Maintain AMD at 3–5% portfolio allocation (below-benchmark) until the stock either consolidates for 3–4 weeks or mean-reverts to reestablish technical support.
+
+**Investment Thesis**: The Underweight rating reflects unanimous analyst consensus that AMD's risk/reward is asymmetrically skewed to the downside at current levels near $354, despite the legitimacy of its long-term AI secular growth story.
+
+**Technical exhaustion dominates the near-term outlook.** AMD's 69% single-month surge, RSI at 89, price sitting 50% above the 50-day SMA ($354 vs. $235), and Bollinger Band width at 94% are textbook climax-top conditions—not healthy accumulation. The Aggressive Analyst correctly noted that by the time "confirmation" of a breakdown arrives, the stock will likely already be at $300 or below. The "air pocket" of $70–$120 to the 50-day SMA provides no meaningful support, and the prior lesson from our April 30 AMD Hold decision reinforces that we must strictly adhere to volume-based confirmation triggers before adding to positions showing technical divergence, regardless of attractive forward P/E ratios.
+
+**Valuation leaves zero margin of safety.** While the forward P/E of 32.37 and PEG of 1.05 appear reasonable for a company undergoing an earnings inflection, this prices in near-flawless execution on the May 8 earnings call. The projected EPS jump from $2.60 to $11.14 is already reflected in the 69% price surge. Any earnings miss or merely in-line guidance triggers violent multiple compression. The $7.92B inventory figure—unaddressed by the bull case—represents genuine balance sheet risk if data center demand softens even slightly.
+
+**Macro and breadth signals are deteriorating.** Narrow market breadth (majority of stocks closing lower despite Nasdaq at 25K), upcoming Fed risk, and AMD's 1.96 Beta make it acutely vulnerable to any hawkish surprise. Goldman Sachs questioning AI spending ROI adds an overhang to the data center capex thesis. Smart money rotation out of semis into application-layer names (ARK selling AMD to buy Meta/Alphabet) is a credible signal that the hardware build-out phase is increasingly priced in.
+
+**The Neutral Analyst's framing is most constructive.** Trimming one-third to one-half satisfies the Aggressive desk's need to lock in gains while satisfying the Conservative desk's capital preservation mandate. We are not fully exiting because the structural AI thesis remains intact—AMD is the only viable #2 to NVIDIA in AI accelerators with $7.3B in cash. However, the Conservative Analyst's warning is well-taken: this is a defensive repositioning, not an offensive redeployment. Proceeds should be held as strategic dry powder rather than immediately rotated into other overheated tech names in a market with narrowing leadership.
+
+**Price Target**: 285.0
+
+**Time Horizon**: 4-6 weeks (through May 8 earnings and subsequent price discovery)
