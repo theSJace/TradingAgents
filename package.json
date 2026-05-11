@@ -7,6 +7,7 @@
     "deploy": "trigger.dev deploy"
   },
   "dependencies": {
+    "@trigger.dev/python": "^4.4.5",
     "@trigger.dev/sdk": "^4.4.5"
   },
   "devDependencies": {

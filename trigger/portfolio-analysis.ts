@@ -1,5 +1,5 @@
 import { schedules, task } from "@trigger.dev/sdk";
-import { python } from "@trigger.dev/sdk";
+import { python } from "@trigger.dev/python";
 
 /**
  * Watchlist of tickers to analyze on each scheduled run.

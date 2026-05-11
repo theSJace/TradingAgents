@@ -217,3 +217,8 @@ __marimo__/
 
 # Cache
 **/data_cache/
+
+# Node.js / Trigger.dev
+node_modules/
+package-lock.json
+.trigger/

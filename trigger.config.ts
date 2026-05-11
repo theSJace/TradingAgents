@@ -1,11 +1,12 @@
 import { defineConfig } from "@trigger.dev/sdk";
-import { pythonExtension } from "@trigger.dev/build/extensions/python";
+import { pythonExtension } from "@trigger.dev/python/extension";
 
 export default defineConfig({
-  project: process.env.TRIGGER_PROJECT_REF || "<your-project-ref>",
+  project: process.env.TRIGGER_PROJECT_REF || "proj_vpjwiwiypwhltygjavtw",
   dirs: ["./trigger"],
   runtime: "node",
   logLevel: "info",
+  maxDuration: 300, // 5 minutes
 
   retries: {
     enabledInDev: false,
