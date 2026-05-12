@@ -18,10 +18,15 @@ const WATCHLIST = ["SPY", "AAPL", "MSFT", "NVDA", "TSLA"];
  *     timezone: "America/New_York",
  *   });
  */
+function normalizeDate(input: string | Date): string {
+  const d = typeof input === "string" ? new Date(input) : input;
+  return d.toISOString().split("T")[0];
+}
+
 export const portfolioAnalysis = schedules.task({
   id: "portfolio-analysis",
   run: async (payload) => {
-    const runDate = payload.timestamp.toISOString().split("T")[0];
+    const runDate = normalizeDate(payload.timestamp);
     const results: Array<{
       ticker: string;
       status: "ok" | "error";
@@ -37,25 +42,37 @@ export const portfolioAnalysis = schedules.task({
       console.log(`[portfolio-analysis] Analyzing ${ticker}...`);
 
       try {
-        // Run the headless Python script
+        // Run the headless Python script with env vars
         const output = await python.runScript("./scripts/run_analysis.py", [
           ticker,
           runDate,
           "--analysts",
           "market,news,fundamentals",
           "--provider",
-          process.env.LLM_PROVIDER || "openai",
+          process.env.LLM_PROVIDER || "zai",
           "--deep-think",
-          process.env.DEEP_THINK_MODEL || "gpt-5.4",
+          process.env.DEEP_THINK_MODEL || "glm-5.1",
           "--quick-think",
-          process.env.QUICK_THINK_MODEL || "gpt-5.4-mini",
+          process.env.QUICK_THINK_MODEL || "glm-4.5-air",
           "--research-depth",
           process.env.RESEARCH_DEPTH || "1",
           "--output-dir",
           "./reports",
           "--output-language",
           process.env.OUTPUT_LANGUAGE || "English",
-        ]);
+        ], {
+          env: Object.fromEntries(
+            Object.entries({
+              OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+              ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
+              GOOGLE_API_KEY: process.env.GOOGLE_API_KEY,
+              AZURE_OPENAI_API_KEY: process.env.AZURE_OPENAI_API_KEY,
+              AZURE_OPENAI_ENDPOINT: process.env.AZURE_OPENAI_ENDPOINT,
+              MARKETSTACK_API_KEY: process.env.MARKETSTACK_API_KEY,
+              ZAI_API_KEY: process.env.ZAI_API_KEY,
+            }).filter(([_, v]) => v !== undefined && v !== "")
+          ),
+        });
 
         // Parse the JSON result emitted by the script
         const lines = output.stdout.split("\n");

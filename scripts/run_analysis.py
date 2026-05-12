@@ -15,12 +15,23 @@ Usage:
         --output-dir ./reports
 """
 
+import os
+from pathlib import Path
+
+# Load .env before any imports that depend on env vars
+from dotenv import load_dotenv
+
+# Determine project root (two levels up from this file)
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+# Load .env files from project root explicitly
+load_dotenv(PROJECT_ROOT / ".env")
+load_dotenv(PROJECT_ROOT / ".env.enterprise", override=False)
+
 import argparse
 import json
-import os
 import sys
 from datetime import datetime
-from pathlib import Path
 
 # Ensure project root is on PYTHONPATH so imports resolve
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -56,7 +67,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--provider",
         default="openai",
-        choices=["openai", "anthropic", "google", "azure"],
+        choices=["openai", "anthropic", "google", "azure", "xai", "deepseek", "qwen", "glm", "zai", "ollama", "openrouter"],
         help="LLM provider",
     )
     parser.add_argument(
