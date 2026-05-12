@@ -6,7 +6,7 @@ export default defineConfig({
   dirs: ["./trigger"],
   runtime: "node",
   logLevel: "info",
-  maxDuration: 300, // 5 minutes
+  maxDuration: 3600, // 1 hour - analysis pipeline needs time for multiple LLM calls
 
   retries: {
     enabledInDev: false,
